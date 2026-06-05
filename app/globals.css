@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Geist+Mono:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+/* ─── EXACT CSS-VAR TOKENS matching the HTML original ──── */
+:root {
+  --bg: #fafafa;
+  --bg2: #f5f5f7;
+  --surface: #ffffff;
+  --border: rgba(0,0,0,0.07);
+  --text: #0a0a0a;
+  --text2: #3a3a3c;
+  --text3: #86868b;
+  --indigo: #4f46e5;
+  --violet: #7c3aed;
+  --emerald: #059669;
+  --accent: #4f46e5;
+  --accent-soft: rgba(79,70,229,0.08);
+  --glow: rgba(79,70,229,0.15);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04);
+  --shadow: 0 4px 16px rgba(0,0,0,0.06),0 2px 6px rgba(0,0,0,0.04);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.08),0 8px 24px rgba(0,0,0,0.05);
+  --shadow-xl: 0 40px 100px rgba(0,0,0,0.10),0 16px 40px rgba(0,0,0,0.06);
+}
+
+/* ─── RESET ──── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+/* ─── BODY: exact match to original ──── */
+body {
+  font-family: 'DM Sans', 'DM Sans fallback', system-ui, sans-serif;
+  background: #fafafa;
+  color: #0a0a0a;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─── SCROLLBAR ──── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 99px; }
+::selection { background: rgba(79,70,229,0.15); color: #4f46e5; }
+
+/* ─── CURSOR (desktop only) ──── */
+@media (hover: hover) { body { cursor: none; } }
+
+/* ─── KEYFRAMES (exact from original HTML) ──── */
+@keyframes pulse  { 0%,100%{transform:scale(1);opacity:1}  50%{transform:scale(1.05);opacity:0.7} }
+@keyframes blink  { 0%,100%{opacity:1}                     50%{opacity:0.4} }
+@keyframes float1 { 0%,100%{transform:translateY(0)}       50%{transform:translateY(-8px)} }
+@keyframes float2 { 0%,100%{transform:translateY(0)}       50%{transform:translateY(-6px)} }
+@keyframes float3 { 0%,100%{transform:translateY(0)}       50%{transform:translateY(-10px)} }
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+/* Project-specific floats */
+@keyframes lg-float-main { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+@keyframes lg-float-c1   { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-5px) rotate(-1deg)} }
+@keyframes lg-float-c2   { 0%,100%{transform:translateY(0) rotate(1deg)}  50%{transform:translateY(-7px) rotate(1deg)} }
+@keyframes lg-float-c3   { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+@keyframes af-float      { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+@keyframes af-float-n    { 0%,100%{transform:translateY(0) rotate(1.5deg)}  50%{transform:translateY(-7px) rotate(1.5deg)} }
+@keyframes af-float-p    { 0%,100%{transform:translateY(0) rotate(-1.5deg)} 50%{transform:translateY(-5px) rotate(-1.5deg)} }
+@keyframes ai-float      { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+@keyframes ai-float-c1   { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-6px) rotate(-1deg)} }
+@keyframes ai-float-c2   { 0%,100%{transform:translateY(0) rotate(1deg)}  50%{transform:translateY(-7px) rotate(1deg)} }
+@keyframes crm-float     { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+@keyframes crm-float-c1  { 0%,100%{transform:translateY(0) rotate(-1.5deg)} 50%{transform:translateY(-6px) rotate(-1.5deg)} }
+@keyframes crm-float-c2  { 0%,100%{transform:translateY(0) rotate(1.5deg)}  50%{transform:translateY(-7px) rotate(1.5deg)} }
+
+/* ─── CURSOR STATES ──── */
+#cursor-dot[data-hover]  { transform: translate(-50%,-50%) scale(0.5); opacity: 0.6; }
+#cursor-ring[data-hover] { width: 56px; height: 56px; border-color: rgba(79,70,229,0.2); }
+
+/* ─── FONT UTILITY CLASSES (used by Tailwind font-serif etc.) ──── */
+.font-serif { font-family: 'Instrument Serif', Georgia, serif !important; }
+.font-mono  { font-family: 'Geist Mono', monospace !important; }
+
+/* ─── HERO ENTRY ANIMATION ──── */
+@keyframes heroIn { from{opacity:0;transform:translateY(32px)} to{opacity:1;transform:translateY(0)} }
+
+/* ─── TAILWIND CUSTOM UTILITIES for bg-bg2 etc. ──── */
+.bg-bg   { background-color: #fafafa; }
+.bg-bg2  { background-color: #f5f5f7; }
+.bg-surface { background-color: #ffffff; }
+.text-text-1 { color: #0a0a0a; }
+.text-text-2 { color: #3a3a3c; }
+.text-text-3 { color: #86868b; }
+.text-accent  { color: #4f46e5; }
+.text-emerald { color: #059669; }
+.bg-accent    { background-color: #4f46e5; }
+.bg-accent-soft { background-color: rgba(79,70,229,0.08); }
+.bg-accent-glow { background-color: rgba(79,70,229,0.15); }
+.border-accent  { border-color: #4f46e5; }
+.border-emerald { border-color: #059669; }
+.bg-text-1 { background-color: #0a0a0a; }
+.bg-indigo  { background-color: #4f46e5; }
+.bg-violet  { background-color: #7c3aed; }
+.bg-emerald { background-color: #059669; }
+.from-indigo { --tw-gradient-from: #4f46e5; }
+.to-violet   { --tw-gradient-to: #7c3aed; }
+.shadow-accent { box-shadow: 0 8px 24px rgba(79,70,229,0.35); }
