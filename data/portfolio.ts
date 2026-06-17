@@ -71,6 +71,68 @@ export const SKILL_TABS: SkillTab[] = [
   ]},
 ];
 
+export const PROJECTS: Project[] = [
+  {
+    id: "localgig", number: "01 / 04",
+    tag: "Full-Stack · SaaS Platform", name: "LocalGig",
+    description: "A full-featured gig marketplace platform connecting local service providers with clients — think Fiverr for hyperlocal work.",
+    features: [
+      "Role-based auth for clients and freelancers",
+      "Real-time messaging and job board",
+      "Booking, payments, and review system",
+      "Admin dashboard with analytics",
+    ],
+    stack: ["React","Node.js","MongoDB","Express","JWT"],
+    github: "https://github.com/vamshi-vamsharaj/localgig",
+    demo:   "https://localgig.vercel.app/",
+    reverse: false,
+  },
+  {
+    id: "applyflow", number: "02 / 04",
+    tag: "Productivity · Kanban", name: "ApplyFlow",
+    description: "A Kanban-style job application tracker built for modern job seekers — drag, drop, and stay organised through every stage of your search.",
+    features: [
+      "Drag-and-drop Kanban board",
+      "Application status tracking with notes",
+      "Interview reminders and follow-up prompts",
+      "Analytics dashboard with insights",
+    ],
+    stack: ["React","TypeScript","Node.js","PostgreSQL","Tailwind"],
+    github: "https://github.com/vamshi-vamsharaj/applyflow",
+    demo:   "https://applyflow-iota.vercel.app",
+    reverse: true,
+  },
+  {
+    id: "ainotes", number: "03 / 04",
+    tag: "AI-Powered · Productivity", name: "AI Notes Workspace",
+    description: "An intelligent notes platform with AI summarisation, semantic search, and a clean writing environment — like Notion meets GPT.",
+    features: [
+      "AI-powered note summarisation",
+      "Semantic search across all notes",
+      "Smart tagging and categorisation",
+      "Markdown editor with rich formatting",
+    ],
+    stack: ["Next.js","TypeScript","FastAPI","MongoDB","Hugging Face"],
+    github: "https://github.com/vamshi-vamsharaj/ai-notes-workspace",
+    demo:   "https://ai-notes-workspace-pi.vercel.app/dashboard",
+    reverse: false,
+  },
+  {
+    id: "crm", number: "04 / 04",
+    tag: "CRM · Full-Stack", name: "Lead Management CRM",
+    description: "A full-stack sales and lead tracking CRM for startups and small teams — built to replace spreadsheets with a clean, fast workflow.",
+    features: [
+      "Lead pipeline with stages and priorities",
+      "Contact and deal management",
+      "Team collaboration and activity logs",
+      "Sales analytics and reporting dashboard",
+    ],
+    stack: ["React","Node.js","PostgreSQL","Express","JWT"],
+    github: "https://github.com/vamshi-vamsharaj/lead-management-crm",
+    demo:   "https://leadflow-sigma-ten.vercel.app/",
+    reverse: true,
+  },
+];
 
 export const TIMELINE: TimelineItem[] = [
   {
@@ -100,4 +162,12 @@ export const WHY_CARDS: WhyCard[] = [
   { icon: "🎨", title: "Design Sensibility",        description: "Strong eye for detail and UI craft. I build interfaces that feel premium and professional, not generic or template-like." },
   { icon: "🤝", title: "Clear Communication",       description: "I write clean docs, give honest updates, and stay aligned with stakeholders throughout any engagement." },
   { icon: "🔬", title: "Continuous Learner",        description: "Always exploring new tools and frameworks. When AI, edge computing, or a new paradigm emerges, I'm already building with it." },
+];
+
+
+export const CONTACT_ENTRIES: ContactEntry[] = [
+  { label: "Email",    value: "vamshivamsharaj123@gmail.com", href: "mailto:vamshivamsharaj123@gmail.com",    icon: "📧" },
+  { label: "GitHub",   value: "github.com/vamshi-vamsharaj",  href: "https://github.com/vamshi-vamsharaj",    icon: "🐙" },
+  { label: "LinkedIn", value: "linkedin.com/in/vamshi-shyamala", href: "https://linkedin.com/in/vamshi-shyamala", icon: "💼" },
+  { label: "Phone",    value: "+91 90140 56478",              href: "tel:+919014056478",                     icon: "📱" },
 ];
