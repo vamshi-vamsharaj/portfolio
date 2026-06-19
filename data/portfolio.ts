@@ -1,4 +1,4 @@
-import type { NavLink, Stat, TechChip, SkillTab, Project, TimelineItem, WhyCard, Testimonial, ContactEntry } from "@/types";
+import type { NavLink, Stat, TechChip, SkillTab, Project, TimelineItem, WhyCard, ContactEntry } from "@/types";
 
 export const NAV_LINKS: NavLink[] = [
   { href: "#about",      label: "About"      },
