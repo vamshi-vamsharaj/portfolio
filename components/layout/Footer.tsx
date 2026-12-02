@@ -1,97 +1,173 @@
-"use client";
-import { CONTACT_ENTRIES } from "@/data/portfolio";
+import { Download, Mail, Code2 } from "lucide-react";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import { ADDITIONAL_PROJECTS, PROFILE, PROJECTS } from "@/data/portfolio";
+import { RESUME_PATH } from "@/constants";
 
-const NAV    = ["#about","#skills","#projects","#experience"];
-const LABELS = ["About","Skills","Projects","Experience"];
-const PROJECTS = [
-  { label:"LocalGig",  href:"https://localgig.vercel.app/" },
-  { label:"ApplyFlow", href:"https://applyflow-iota.vercel.app" },
-  { label:"AI Notes",  href:"https://ai-notes-workspace-pi.vercel.app/dashboard" },
-  { label:"Lead CRM",  href:"https://leadflow-sigma-ten.vercel.app/" },
+const NAV = [
+  { href: "#about", label: "About" },
+  { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#skills", label: "Skills" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export function Footer() {
   return (
-    <footer style={{ background:"#fafafa", borderTop:"1px solid rgba(0,0,0,0.07)", paddingTop:56, paddingBottom:32 }}>
-      <div style={{ maxWidth:1160, margin:"0 auto", padding:"0 24px" }}>
-
-        {/* 4-col grid */}
-        <div style={{ display:"grid", gridTemplateColumns:"1.5fr 1fr 1fr 1fr", gap:40, marginBottom:48 }}
-          className="footer-grid-responsive">
+    <footer className="bg-bg border-t border-black/[0.07] pt-14 pb-8">
+      <div className="max-w-[1160px] mx-auto px-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] gap-10 mb-12">
           {/* Brand */}
           <div>
-            <div style={{ fontFamily:"'Instrument Serif',Georgia,serif", fontSize:22, color:"#0a0a0a", marginBottom:10 }}>
-              V<span style={{ color:"#4f46e5" }}>.</span>S
+            <div className="font-serif text-[24px] text-text-1 mb-2.5 leading-none">
+              V<span className="text-accent">.</span>S
             </div>
-            <p style={{ fontSize:14, color:"#86868b", lineHeight:1.7, maxWidth:240 }}>
-              Full-Stack Developer crafting premium web experiences and scalable SaaS products from Hyderabad, India.
+            <p className="text-[14px] text-text-3 leading-[1.7] max-w-[270px]">
+              {PROFILE.role} based in {PROFILE.location}. Building production
+              Agentic AI workflows, RAG systems, and scalable Next.js &amp;
+              FastAPI applications.
             </p>
+            <a
+              href={RESUME_PATH}
+              download="Vamshi_Shyamala_Resume.pdf"
+              className="inline-flex items-center gap-1.5 mt-4 font-mono text-[12px] text-accent hover:underline"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Download Resume (PDF)
+            </a>
           </div>
 
           {/* Navigate */}
           <div>
-            <div style={{ fontSize:13, fontWeight:500, color:"#0a0a0a", marginBottom:16, letterSpacing:"0.03em" }}>Navigate</div>
-            <div style={{ display:"flex", flexDirection:"column", gap:10 }}>
-              {NAV.map((h,i)=>(
-                <a key={h} href={h} style={{ fontSize:14, color:"#86868b", textDecoration:"none", transition:"color 0.2s" }}
-                  onMouseEnter={e=>(e.currentTarget.style.color="#0a0a0a")}
-                  onMouseLeave={e=>(e.currentTarget.style.color="#86868b")}>{LABELS[i]}</a>
+            <div className="text-[13px] font-medium text-text-1 mb-4 tracking-[0.02em]">
+              Navigate
+            </div>
+            <div className="flex flex-col gap-2.5">
+              {NAV.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="text-[14px] text-text-3 hover:text-text-1 transition-colors"
+                >
+                  {item.label}
+                </a>
               ))}
             </div>
           </div>
 
           {/* Projects */}
           <div>
-            <div style={{ fontSize:13, fontWeight:500, color:"#0a0a0a", marginBottom:16, letterSpacing:"0.03em" }}>Projects</div>
-            <div style={{ display:"flex", flexDirection:"column", gap:10 }}>
-              {PROJECTS.map(p=>(
-                <a key={p.label} href={p.href} target="_blank" rel="noreferrer"
-                  style={{ fontSize:14, color:"#86868b", textDecoration:"none", transition:"color 0.2s" }}
-                  onMouseEnter={e=>(e.currentTarget.style.color="#0a0a0a")}
-                  onMouseLeave={e=>(e.currentTarget.style.color="#86868b")}>{p.label}</a>
+            <div className="text-[13px] font-medium text-text-1 mb-4 tracking-[0.02em]">
+              Featured Projects
+            </div>
+            <div className="flex flex-col gap-2.5">
+              {PROJECTS.map((project) => (
+                <a
+                  key={project.id}
+                  href={project.demo ?? project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[14px] text-text-3 hover:text-text-1 transition-colors"
+                >
+                  {project.name}
+                </a>
+              ))}
+              {ADDITIONAL_PROJECTS.map((project) => (
+                <a
+                  key={project.name}
+                  href={project.demo ?? project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[14px] text-text-3 hover:text-text-1 transition-colors"
+                >
+                  {project.name}
+                </a>
               ))}
             </div>
           </div>
 
           {/* Connect */}
           <div>
-            <div style={{ fontSize:13, fontWeight:500, color:"#0a0a0a", marginBottom:16, letterSpacing:"0.03em" }}>Connect</div>
-            <div style={{ display:"flex", flexDirection:"column", gap:10 }}>
-              {CONTACT_ENTRIES.map(e=>(
-                <a key={e.label} href={e.href}
-                  target={e.href.startsWith("http")?"_blank":undefined} rel="noreferrer"
-                  style={{ fontSize:14, color:"#86868b", textDecoration:"none", transition:"color 0.2s" }}
-                  onMouseEnter={ev=>(ev.currentTarget.style.color="#0a0a0a")}
-                  onMouseLeave={ev=>(ev.currentTarget.style.color="#86868b")}>{e.label}</a>
-              ))}
+            <div className="text-[13px] font-medium text-text-1 mb-4 tracking-[0.02em]">
+              Connect
+            </div>
+            <div className="flex flex-col gap-2.5">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="text-[14px] text-text-3 hover:text-text-1 transition-colors"
+              >
+                Email
+              </a>
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[14px] text-text-3 hover:text-text-1 transition-colors"
+              >
+                GitHub
+              </a>
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[14px] text-text-3 hover:text-text-1 transition-colors"
+              >
+                LinkedIn
+              </a>
+              <a
+                href={PROFILE.leetcode}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[14px] text-text-3 hover:text-text-1 transition-colors"
+              >
+                LeetCode
+              </a>
             </div>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", paddingTop:24, borderTop:"1px solid rgba(0,0,0,0.07)" }}>
-          <span style={{ fontSize:13, color:"#86868b" }}>© 2025 Vamshi Shyamala. Built with care.</span>
-          <div style={{ display:"flex", gap:10 }}>
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-black/[0.07]">
+          <span className="text-[13px] text-text-3">
+            © 2026 {PROFILE.name}. Built with Next.js, TypeScript &amp; Framer
+            Motion.
+          </span>
+          <div className="flex items-center gap-2.5">
             {[
-              { label:"GH", href:"https://github.com/vamshi-vamsharaj" },
-              { label:"LI", href:"https://linkedin.com/in/vamshi-shyamala" },
-              { label:"✉",  href:"mailto:vamshivamsharaj123@gmail.com" },
-            ].map(s=>(
-              <a key={s.label} href={s.href}
-                target={s.href.startsWith("http")?"_blank":undefined} rel="noreferrer"
-                style={{ width:34, height:34, borderRadius:8, border:"1px solid rgba(0,0,0,0.07)", background:"#fff", display:"flex", alignItems:"center", justifyContent:"center", fontSize:13, color:"#3a3a3c", textDecoration:"none", transition:"all 0.2s" }}
-                onMouseEnter={e=>{const el=e.currentTarget;el.style.borderColor="rgba(79,70,229,0.3)";el.style.color="#4f46e5";el.style.background="rgba(79,70,229,0.08)";}}
-                onMouseLeave={e=>{const el=e.currentTarget;el.style.borderColor="rgba(0,0,0,0.07)";el.style.color="#3a3a3c";el.style.background="#fff";}}
-              >{s.label}</a>
+              {
+                label: "GitHub",
+                href: PROFILE.github,
+                icon: <GitHubIcon className="w-4 h-4" />,
+              },
+              {
+                label: "LinkedIn",
+                href: PROFILE.linkedin,
+                icon: <LinkedInIcon className="w-4 h-4" />,
+              },
+              {
+                label: "LeetCode",
+                href: PROFILE.leetcode,
+                icon: <Code2 className="w-4 h-4" />,
+              },
+              {
+                label: "Email",
+                href: `mailto:${PROFILE.email}`,
+                icon: <Mail className="w-4 h-4" />,
+              },
+            ].map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                target={item.href.startsWith("http") ? "_blank" : undefined}
+                rel={item.href.startsWith("http") ? "noreferrer" : undefined}
+                aria-label={item.label}
+                className="w-9 h-9 rounded-lg border border-black/[0.08] bg-surface flex items-center justify-center text-text-2 hover:text-accent hover:border-accent/30 hover:bg-accent-soft transition-all"
+              >
+                {item.icon}
+              </a>
             ))}
           </div>
         </div>
       </div>
-
-      <style>{`
-        @media(max-width:900px){.footer-grid-responsive{grid-template-columns:1fr 1fr!important;}}
-        @media(max-width:600px){.footer-grid-responsive{grid-template-columns:1fr!important;}}
-      `}</style>
     </footer>
   );
 }
