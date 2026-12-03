@@ -1,143 +1,126 @@
-"use client";
-import { useEffect } from "react";
-import { motion } from "framer-motion";
-import { HERO_STATS, HERO_CHIPS } from "@/data/portfolio";
+import { ArrowRight, Download } from "lucide-react";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import { HERO_METRICS, PROFILE } from "@/data/portfolio";
+import { RESUME_PATH } from "@/constants";
+import { HeroArchitectureCard } from "@/components/sections/HeroArchitectureCard";
 
 export function Hero() {
-  // Hero entry animation matching original JS
-  useEffect(() => {
-    const left  = document.getElementById("hero-left");
-    const right = document.getElementById("hero-right");
-    if (left)  { left.style.opacity  = "0"; left.style.animation  = "heroIn 1s cubic-bezier(.22,1,.36,1) forwards"; }
-    if (right) { right.style.opacity = "0"; right.style.animation = "heroIn 1s cubic-bezier(.22,1,.36,1) 0.2s forwards"; }
-
-    // Parallax glows
-    const glow1 = document.getElementById("hero-glow-1");
-    const glow2 = document.getElementById("hero-glow-2");
-    const onMove = (e: MouseEvent) => {
-      const x = (e.clientX / window.innerWidth  - 0.5) * 20;
-      const y = (e.clientY / window.innerHeight - 0.5) * 20;
-      if (glow1) glow1.style.transform = `translate(${x * 0.5}px,${y * 0.5}px) scale(1)`;
-      if (glow2) glow2.style.transform = `translate(${-x * 0.3}px,${-y * 0.3}px)`;
-    };
-    window.addEventListener("mousemove", onMove);
-    return () => window.removeEventListener("mousemove", onMove);
-  }, []);
-
   return (
-    <section id="hero" style={{ minHeight: "100vh", display: "flex", alignItems: "center", paddingTop: 80, position: "relative", overflow: "hidden" }}>
+    <section
+      id="hero"
+      className="relative min-h-[92vh] flex items-center pt-28 pb-20 overflow-hidden bg-grid-subtle"
+    >
+      {/* Subtle radial wash */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_75%_15%,rgba(79,70,229,0.07),transparent_70%),radial-gradient(ellipse_50%_45%_at_15%_85%,rgba(5,150,105,0.05),transparent_70%)] pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-bg to-transparent pointer-events-none"
+      />
 
-      {/* ─── Ambient glows ─── */}
-      <div id="hero-glow-1" style={{ position: "absolute", top: -100, right: -100, width: 700, height: 700, borderRadius: "50%", background: "radial-gradient(circle,rgba(79,70,229,0.08) 0%,transparent 70%)", pointerEvents: "none", animation: "pulse 8s ease-in-out infinite" }} />
-      <div id="hero-glow-2" style={{ position: "absolute", bottom: -150, left: -100, width: 600, height: 600, borderRadius: "50%", background: "radial-gradient(circle,rgba(124,58,237,0.06) 0%,transparent 70%)", pointerEvents: "none", animation: "pulse 10s ease-in-out infinite 2s" }} />
-      <div style={{ position: "absolute", top: "40%", left: "35%", width: 500, height: 500, borderRadius: "50%", background: "radial-gradient(circle,rgba(8,145,178,0.04) 0%,transparent 70%)", pointerEvents: "none", animation: "pulse 12s ease-in-out infinite 4s" }} />
-
-      {/* ─── Grid ─── */}
-      <div style={{ maxWidth: 1160, margin: "0 auto", padding: "0 24px", width: "100%", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "center", position: "relative", zIndex: 1 }}
-        className="hero-grid-responsive">
-
-        {/* ─── LEFT ─── */}
-        <div id="hero-left">
-          {/* Available badge */}
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 13, fontWeight: 500, color: "#059669", background: "rgba(5,150,105,0.08)", border: "1px solid rgba(5,150,105,0.2)", padding: "6px 14px", borderRadius: 99, marginBottom: 28 }}>
-            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#059669", boxShadow: "0 0 0 3px rgba(5,150,105,0.2)", display: "block", animation: "blink 2s ease-in-out infinite", flexShrink: 0 }} />
-            Available for work
-          </div>
-
-          {/* Title — exact font, size, italic accent */}
-          <h1 style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: "clamp(44px,6vw,72px)", fontWeight: 400, lineHeight: 1.1, letterSpacing: "-0.02em", color: "#0a0a0a", marginBottom: 24 }}>
-            Full-Stack<br />
-            <em style={{ fontStyle: "italic", color: "#4f46e5" }}>Developer</em>
-          </h1>
-
-          <p style={{ fontSize: 18, color: "#3a3a3c", lineHeight: 1.7, maxWidth: 480, marginBottom: 36 }}>
-            Crafting scalable SaaS products and premium modern web experiences with React, TypeScript, Node.js, and a relentless focus on performance and design.
-          </p>
-
-          {/* CTAs */}
-          <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", marginBottom: 48 }}>
-            <a href="#projects"
-              style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 15, fontWeight: 500, color: "white", background: "#0a0a0a", padding: "12px 24px", borderRadius: 12, textDecoration: "none", border: "none", cursor: "pointer", transition: "all 0.25s cubic-bezier(.22,1,.36,1)", boxShadow: "0 2px 12px rgba(0,0,0,0.15)" }}
-              onMouseEnter={e => { const el = e.currentTarget; el.style.background="#4f46e5"; el.style.transform="translateY(-2px)"; el.style.boxShadow="0 8px 24px rgba(79,70,229,0.35)"; }}
-              onMouseLeave={e => { const el = e.currentTarget; el.style.background="#0a0a0a"; el.style.transform="translateY(0)"; el.style.boxShadow="0 2px 12px rgba(0,0,0,0.15)"; }}
-            >
-              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
-              View Projects
-            </a>
-            <a href="#contact"
-              style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 15, fontWeight: 500, color: "#0a0a0a", background: "#fff", padding: "12px 24px", borderRadius: 12, textDecoration: "none", border: "1px solid rgba(0,0,0,0.07)", transition: "all 0.25s cubic-bezier(.22,1,.36,1)", boxShadow: "0 1px 3px rgba(0,0,0,0.06)" }}
-              onMouseEnter={e => { const el = e.currentTarget; el.style.borderColor="rgba(79,70,229,0.3)"; el.style.background="rgba(79,70,229,0.04)"; el.style.transform="translateY(-2px)"; el.style.boxShadow="0 4px 16px rgba(0,0,0,0.06)"; }}
-              onMouseLeave={e => { const el = e.currentTarget; el.style.borderColor="rgba(0,0,0,0.07)"; el.style.background="#fff"; el.style.transform="translateY(0)"; el.style.boxShadow="0 1px 3px rgba(0,0,0,0.06)"; }}
-            >
-              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-              Get In Touch
-            </a>
-          </div>
-
-          {/* Stats */}
-          <div style={{ display: "flex", gap: 32 }}>
-            {HERO_STATS.map(s => (
-              <div key={s.label} style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                <span style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 28, fontWeight: 400, color: "#0a0a0a", letterSpacing: "-0.03em", lineHeight: 1 }}>{s.number}</span>
-                <span style={{ fontSize: 13, color: "#86868b", fontWeight: 400 }}>{s.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ─── RIGHT — floating cards ─── */}
-        <div id="hero-right" style={{ position: "relative", height: 520 }} className="hero-visual-hide">
-          {/* Badge card */}
-          <div style={{ position: "absolute", top: 20, right: 0, background: "#fff", border: "1px solid rgba(0,0,0,0.07)", borderRadius: 16, boxShadow: "0 20px 60px rgba(0,0,0,0.08),0 8px 24px rgba(0,0,0,0.05)", padding: "12px 16px", backdropFilter: "blur(10px)", animation: "float3 5s ease-in-out infinite 0.5s", zIndex: 2 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, fontWeight: 500, color: "#3a3a3c", whiteSpace: "nowrap" }}>
-              <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#059669", boxShadow: "0 0 0 3px rgba(5,150,105,0.2)", display: "block", animation: "blink 2s ease-in-out infinite" }} />
-              Open to opportunities
+      <div className="max-w-[1160px] mx-auto px-6 w-full relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] gap-12 lg:gap-14 items-center">
+          {/* Left Column */}
+          <div>
+            <div className="inline-flex items-center gap-2 text-[12.5px] font-medium text-emerald bg-emerald/[0.08] border border-emerald/20 px-3.5 py-1.5 rounded-full mb-7">
+              <span className="w-2 h-2 rounded-full bg-emerald shadow-[0_0_0_3px_rgba(5,150,105,0.18)] animate-[blink_2s_ease-in-out_infinite] shrink-0" />
+              {PROFILE.availability}
             </div>
-          </div>
 
-          {/* Main profile card */}
-          <div style={{ position: "absolute", top: 40, left: 20, right: 0, background: "#fff", border: "1px solid rgba(0,0,0,0.07)", borderRadius: 16, boxShadow: "0 20px 60px rgba(0,0,0,0.08),0 8px 24px rgba(0,0,0,0.05)", padding: "28px 28px 24px", backdropFilter: "blur(10px)", animation: "float1 6s ease-in-out infinite" }}>
-            {/* Avatar — exact gradient from original */}
-            <div style={{ width: 44, height: 44, borderRadius: 12, background: "linear-gradient(135deg,#4f46e5,#7c3aed)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 20, color: "white", marginBottom: 14 }}>VS</div>
-            <div style={{ fontSize: 16, fontWeight: 500, color: "#0a0a0a", marginBottom: 2 }}>Vamshi Shyamala</div>
-            <div style={{ fontSize: 13, color: "#86868b" }}>Full-Stack Developer · Hyderabad, IN</div>
-            <div style={{ height: 1, background: "rgba(0,0,0,0.07)", margin: "14px 0" }} />
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-              {HERO_CHIPS.map(c => (
-                <span key={c.label} style={{ fontSize: 11, fontWeight: 500, padding: "4px 10px", borderRadius: 6, border: `1px solid ${c.highlight ? "rgba(79,70,229,0.2)" : "rgba(0,0,0,0.07)"}`, color: c.highlight ? "#4f46e5" : "#3a3a3c", background: c.highlight ? "rgba(79,70,229,0.08)" : "transparent" }}>
-                  {c.label}
-                </span>
+            <h1 className="font-serif text-[clamp(44px,5.6vw,68px)] font-normal leading-[1.04] tracking-[-0.025em] text-text-1 mb-5">
+              AI Engineer &amp;
+              <br />
+              <em className="italic text-accent">Full-Stack Developer</em>
+            </h1>
+
+            <p className="text-[17px] sm:text-[18px] text-text-2 leading-[1.7] max-w-[540px] mb-8">
+              I build production{" "}
+              <span className="text-text-1 font-medium">
+                Agentic AI workflows, RAG pipelines, and custom MCP servers
+              </span>{" "}
+              alongside scalable{" "}
+              <span className="text-text-1 font-medium">
+                Next.js, TypeScript, and FastAPI
+              </span>{" "}
+              web applications — from vector database architecture to polished
+              user interfaces.
+            </p>
+
+            {/* Primary CTAs */}
+            <div className="flex flex-wrap items-center gap-3 mb-10">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 text-[14.5px] font-medium text-white bg-text-1 hover:bg-accent px-5 py-3 rounded-xl transition-all duration-200 shadow-[0_2px_12px_rgba(9,9,11,0.16)] hover:shadow-[0_8px_24px_rgba(79,70,229,0.3)] hover:-translate-y-0.5"
+              >
+                View Selected Work
+                <ArrowRight className="w-4 h-4" />
+              </a>
+
+              <a
+                href={RESUME_PATH}
+                download="Vamshi_Shyamala_Resume.pdf"
+                className="inline-flex items-center gap-2 text-[14.5px] font-medium text-text-1 bg-surface border border-black/[0.09] hover:border-accent/35 hover:bg-accent/[0.03] px-5 py-3 rounded-xl transition-all duration-200 shadow-[0_1px_3px_rgba(0,0,0,0.05)] hover:-translate-y-0.5"
+              >
+                <Download className="w-4 h-4 text-accent" />
+                Download Resume
+              </a>
+
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-1.5 text-[14.5px] font-medium text-text-2 hover:text-text-1 px-3 py-3 rounded-xl transition-colors"
+              >
+                Get In Touch
+              </a>
+            </div>
+
+            {/* Social quick links */}
+            <div className="flex items-center gap-5 text-[13px] text-text-3 mb-10">
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-text-1 transition-colors"
+              >
+                <GitHubIcon className="w-4 h-4" />
+                github.com/vamshi-vamsharaj
+              </a>
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-text-1 transition-colors"
+              >
+                <LinkedInIcon className="w-4 h-4" />
+                LinkedIn
+              </a>
+            </div>
+
+            {/* Verified Proof Metrics */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-black/[0.08]">
+              {HERO_METRICS.map((metric) => (
+                <div key={metric.label} className="min-w-0">
+                  <div className="font-serif text-[28px] text-text-1 leading-none tracking-[-0.02em]">
+                    {metric.value}
+                  </div>
+                  <div className="text-[12.5px] font-medium text-text-2 mt-1.5 leading-snug">
+                    {metric.label}
+                  </div>
+                  <div className="font-mono text-[10.5px] text-text-3 mt-0.5 truncate">
+                    {metric.context}
+                  </div>
+                </div>
               ))}
             </div>
           </div>
 
-          {/* Code card */}
-          <div style={{ position: "absolute", bottom: 80, right: -10, left: 80, background: "#fff", border: "1px solid rgba(0,0,0,0.07)", borderRadius: 16, boxShadow: "0 20px 60px rgba(0,0,0,0.08),0 8px 24px rgba(0,0,0,0.05)", padding: "16px 20px", backdropFilter: "blur(10px)", animation: "float2 7s ease-in-out infinite 1s" }}>
-            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, lineHeight: 1.8 }}>
-              <div style={{ color: "#86868b" }}><span style={{ color: "#4f46e5" }}>const</span> dev = {"{"}</div>
-              <div style={{ color: "#86868b" }}>&nbsp;&nbsp;name: <span style={{ color: "#e67e22" }}>&quot;Vamshi&quot;</span>,</div>
-              <div style={{ color: "#86868b" }}>&nbsp;&nbsp;role: <span style={{ color: "#e67e22" }}>&quot;Full-Stack&quot;</span>,</div>
-              <div style={{ color: "#86868b" }}>&nbsp;&nbsp;ready: <span style={{ color: "#059669" }}>true</span></div>
-              <div style={{ color: "#86868b" }}>{"}"}</div>
-            </div>
+          {/* Right Column: Interactive Architecture Switcher */}
+          <div>
+            <HeroArchitectureCard />
           </div>
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, position: "absolute", bottom: 40, left: "50%", transform: "translateX(-50%)", fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: "#86868b", animation: "bounce 2s ease-in-out infinite" }}>
-        <div style={{ width: 1, height: 40, background: "linear-gradient(to bottom,rgba(0,0,0,0.07),transparent)" }} />
-        <span>scroll</span>
-      </div>
-
-      {/* Responsive style for grid */}
-      <style>{`
-        .hero-grid-responsive { grid-template-columns: 1fr 1fr; }
-        @media (max-width: 900px) {
-          .hero-grid-responsive { grid-template-columns: 1fr !important; gap: 48px !important; }
-          .hero-visual-hide { display: none; }
-        }
-      `}</style>
     </section>
   );
 }
