@@ -1,16 +1,24 @@
 "use client";
 import { motion } from "framer-motion";
-import { fadeUp, viewport } from "@/lib/motion";
+import { viewport } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-interface Props { children: React.ReactNode; className?: string; delay?: number; }
+interface Props {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}
 
 export function FadeUp({ children, className, delay = 0 }: Props) {
   return (
     <motion.div
-      initial="hidden" whileInView="visible" viewport={viewport}
-      variants={{ hidden: fadeUp.hidden, visible: { ...fadeUp.visible, transition: { ...(fadeUp.visible as any).transition, delay } } }}
+      initial={{ opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={viewport}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay }}
       className={cn(className)}
-    >{children}</motion.div>
+    >
+      {children}
+    </motion.div>
   );
 }
