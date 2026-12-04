@@ -1,66 +1,161 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Cloud,
+  Code2,
+  Cpu,
+  Database,
+  LayoutTemplate,
+  ServerCog,
+} from "lucide-react";
 import { SKILL_TABS } from "@/data/portfolio";
+import type { SkillCategoryId } from "@/types";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
-function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current; if (!el) return;
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.style.opacity="1"; el.style.transform="none"; } }, { threshold: 0.12 });
-    obs.observe(el); return () => obs.disconnect();
-  }, []);
-  return <div ref={ref} style={{ opacity:0, transform:"translateY(28px)", transition:`opacity 0.7s cubic-bezier(.22,1,.36,1) ${delay}s, transform 0.7s cubic-bezier(.22,1,.36,1) ${delay}s` }}>{children}</div>;
-}
+const TAB_ICONS: Record<SkillCategoryId, React.ReactNode> = {
+  ai: <Cpu className="w-3.5 h-3.5" />,
+  frontend: <LayoutTemplate className="w-3.5 h-3.5" />,
+  backend: <ServerCog className="w-3.5 h-3.5" />,
+  databases: <Database className="w-3.5 h-3.5" />,
+  cloud: <Cloud className="w-3.5 h-3.5" />,
+  languages: <Code2 className="w-3.5 h-3.5" />,
+};
 
 export function Skills() {
-  const [active, setActive] = useState("frontend");
-  const tab = SKILL_TABS.find(t => t.id === active)!;
+  const [active, setActive] = useState<SkillCategoryId | "all">("ai");
+
+  const activeTab =
+    active === "all" ? null : SKILL_TABS.find((t) => t.id === active)!;
 
   return (
-    <section id="skills" style={{ background: "#fafafa", padding: "120px 0" }}>
-      <div style={{ maxWidth: 1160, margin: "0 auto", padding: "0 24px" }}>
-        <Reveal>
-          <span style={{ display:"inline-flex", alignItems:"center", gap:8, fontSize:12, fontWeight:500, letterSpacing:"0.08em", textTransform:"uppercase", color:"#4f46e5", background:"rgba(79,70,229,0.08)", padding:"6px 14px", borderRadius:99, border:"1px solid rgba(79,70,229,0.15)" }}>
-            <span style={{ width:5, height:5, borderRadius:"50%", background:"#4f46e5", display:"block" }}/>Tech Stack
-          </span>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <h2 style={{ fontFamily:"'Instrument Serif',Georgia,serif", fontSize:"clamp(36px,5vw,56px)", fontWeight:400, lineHeight:1.15, color:"#0a0a0a", marginTop:16 }}>Tools I build with</h2>
-        </Reveal>
-        <Reveal delay={0.2}>
-          <p style={{ fontSize:17, color:"#86868b", lineHeight:1.7, maxWidth:520, marginTop:12 }}>A curated set of technologies I use to craft performant, modern applications end-to-end.</p>
-        </Reveal>
-
-        {/* Tabs */}
-        <Reveal delay={0.3}>
-          <div style={{ display:"flex", gap:8, flexWrap:"wrap", marginTop:40, marginBottom:32 }}>
-            {SKILL_TABS.map(t => (
-              <button key={t.id} onClick={() => setActive(t.id)}
-                style={{ fontSize:14, fontWeight:500, padding:"8px 18px", borderRadius:10, cursor:"pointer", transition:"all 0.2s",
-                  background: t.id===active ? "#0a0a0a" : "#fff",
-                  color:      t.id===active ? "white" : "#3a3a3c",
-                  border:     t.id===active ? "1px solid transparent" : "1px solid rgba(0,0,0,0.07)",
-                  boxShadow:  t.id===active ? "0 2px 8px rgba(0,0,0,0.15)" : "none",
-                }}>
-                {t.label}
-              </button>
-            ))}
+    <section
+      id="skills"
+      className="bg-bg py-24 sm:py-28 border-t border-black/[0.06]"
+    >
+      <div className="max-w-[1160px] mx-auto px-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <SectionLabel>Technical Stack</SectionLabel>
+            <SectionHeading sub="Technologies I use across production AI pipelines, real-time backends, vector databases, and full-stack web interfaces.">
+              Tools &amp; <em className="italic">architecture</em>
+            </SectionHeading>
           </div>
-        </Reveal>
 
-        {/* Skills grid */}
-        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(120px,1fr))", gap:12 }}>
-          {tab.skills.map(skill => (
-            <div key={skill.name}
-              style={{ background:"#fff", border:"1px solid rgba(0,0,0,0.07)", borderRadius:10, padding:"14px 16px", display:"flex", flexDirection:"column", alignItems:"center", gap:8, transition:"all 0.25s", cursor:"default", textAlign:"center" }}
-              onMouseEnter={e => { const el=e.currentTarget; el.style.borderColor="rgba(79,70,229,0.25)"; el.style.boxShadow="0 4px 20px rgba(79,70,229,0.1)"; el.style.transform="translateY(-2px)"; }}
-              onMouseLeave={e => { const el=e.currentTarget; el.style.borderColor="rgba(0,0,0,0.07)"; el.style.boxShadow="none"; el.style.transform="translateY(0)"; }}
-            >
-              <span style={{ fontSize:24 }}>{skill.icon}</span>
-              <span style={{ fontSize:13, fontWeight:500, color:"#3a3a3c" }}>{skill.name}</span>
-            </div>
-          ))}
+          <button
+            type="button"
+            onClick={() => setActive(active === "all" ? "ai" : "all")}
+            className={`self-start md:self-auto font-mono text-[12px] px-3.5 py-2 rounded-lg border transition-all cursor-pointer ${
+              active === "all"
+                ? "bg-text-1 text-white border-transparent"
+                : "bg-surface text-text-2 border-black/[0.08] hover:border-accent/30 hover:text-text-1"
+            }`}
+          >
+            {active === "all" ? "Showing All Categories" : "View Full Stack"}
+          </button>
         </div>
+
+        {/* Category Tabs */}
+        <div
+          role="tablist"
+          aria-label="Skill categories"
+          className="flex flex-wrap gap-2 mt-10 mb-8"
+        >
+          {SKILL_TABS.map((tab) => {
+            const isActive = active === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActive(tab.id)}
+                className={`inline-flex items-center gap-2 text-[13.5px] font-medium px-4 py-2 rounded-xl border transition-all duration-200 cursor-pointer ${
+                  isActive
+                    ? "bg-text-1 text-white border-transparent shadow-[0_4px_14px_rgba(9,9,11,0.16)]"
+                    : "bg-surface text-text-2 border-black/[0.08] hover:border-accent/30 hover:text-text-1"
+                }`}
+              >
+                <span className={isActive ? "text-indigo-300" : "text-accent"}>
+                  {TAB_ICONS[tab.id]}
+                </span>
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Content */}
+        <AnimatePresence mode="wait">
+          {active === "all" ? (
+            <motion.div
+              key="all"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+            >
+              {SKILL_TABS.map((group) => (
+                <div
+                  key={group.id}
+                  className="rounded-2xl border border-black/[0.08] bg-surface p-6"
+                >
+                  <div className="flex items-center gap-2 text-[14px] font-semibold text-text-1 mb-1.5">
+                    <span className="text-accent">{TAB_ICONS[group.id]}</span>
+                    {group.label}
+                  </div>
+                  <p className="text-[12.5px] text-text-3 leading-relaxed mb-4">
+                    {group.summary}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {group.skills.map((skill) => (
+                      <span
+                        key={skill.name}
+                        className="font-mono text-[11.5px] px-2.5 py-1 rounded-md bg-bg border border-black/[0.07] text-text-2"
+                      >
+                        {skill.name}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+          ) : (
+            activeTab && (
+              <motion.div
+                key={activeTab.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <p className="text-[14.5px] text-text-2 mb-5">
+                  {activeTab.summary}
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+                  {activeTab.skills.map((skill) => (
+                    <div
+                      key={skill.name}
+                      data-cursor-hover
+                      className="rounded-xl bg-surface border border-black/[0.08] px-4 py-4 flex flex-col justify-between gap-2 hover:border-accent/30 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(79,70,229,0.08)] transition-all duration-200"
+                    >
+                      <span className="text-[14.5px] font-medium text-text-1 leading-snug">
+                        {skill.name}
+                      </span>
+                      {skill.tag && (
+                        <span className="font-mono text-[10.5px] uppercase tracking-[0.05em] text-text-3">
+                          {skill.tag}
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            )
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );
